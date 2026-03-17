@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Павел Ладин | Quality Assurance Paladin</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Основные стили -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- SVG спрайты (иконки) -->
+    <svg style="display: none;">
+        <defs>
+            <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#333" stop-opacity="1" />
+                <stop offset="100%" stop-color="#555" stop-opacity="1" />
+            </linearGradient>
+            <filter id="glow">
+                <feGaussianBlur stdDeviation="2.5" result="coloredBlur"/>
+                <feMerge>
+                    <feMergeNode in="coloredBlur"/>
+                    <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+            </filter>
+            <!-- Иконки для инвентаря и достижений -->
+            <symbol id="icon-jira" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></symbol>
+            <symbol id="icon-postman" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z"/></symbol>
+            <symbol id="icon-db" viewBox="0 0 24 24"><path d="M12 1C8.5 1 5 1.8 5 3.5v4C5 9.2 8.5 10 12 10s7-.8 7-2.5v-4C19 1.8 15.5 1 12 1zM5 8.5v3C5 13.2 8.5 14 12 14s7-.8 7-2.5v-3c0 .7-3.5 1.5-7 1.5s-7-.8-7-1.5zm0 5v3C5 18.2 8.5 19 12 19s7-.8 7-2.5v-3c0 .7-3.5 1.5-7 1.5s-7-.8-7-1.5z"/></symbol>
+            <symbol id="icon-kibana" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zM7 10h10v2H7zm0 4h6v2H7z"/></symbol>
+            <symbol id="icon-jaeger" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></symbol>
+            <symbol id="icon-devtools" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V6h16v12z"/></symbol>
+            <symbol id="icon-pixel" viewBox="0 0 24 24"><path d="M3 3v18h18V3H3zm16 16H5V5h14v14zM7 7h10v2H7zm0 4h10v2H7zm0 4h6v2H7z"/></symbol>
+            <symbol id="icon-zephyr" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-1 8h-4v4h-4v-4H6V9h4V5h4v4h4v2z"/></symbol>
+            <symbol id="icon-git" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></symbol>
+            <symbol id="icon-charles" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></symbol>
+            <symbol id="icon-medal" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 2.38 1.19 4.47 3 5.74V20l4-2 4 2v-5.26c1.81-1.27 3-3.36 3-5.74 0-3.87-3.13-7-7-7zm0 2c2.76 0 5 2.24 5 5s-2.24 5-5 5-5-2.24-5-5 2.24-5 5-5z"/></symbol>
+            <symbol id="icon-scroll" viewBox="0 0 24 24"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H8V4h12v12zM10 9h8v2h-8zm0 4h6v2h-6z"/></symbol>
+            <symbol id="icon-crown" viewBox="0 0 24 24"><path d="M12 2L2 7v10l10 5 10-5V7l-10-5zm0 15.5L4 14v-4.5l8 4 8-4V14l-8 3.5z"/></symbol>
+        </defs>
+    </svg>
+
+    <div class="character-sheet">
+        <!-- ШАПКА -->
+        <header class="header">
+            <h1 class="char-name">Павел Ладин</h1>
+            <div class="char-class">Паладин Ордена Контроля Качества (Manual QA Engineer)</div>
+            <div class="char-level">Middle (Lvl 28)</div>
+        </header>
+
+        <!-- ОСНОВНОЙ КОНТЕНТ -->
+        <div class="main-content">
+            <!-- ЛЕВАЯ КОЛОНКА: ПОРТРЕТ -->
+            <aside class="portrait-section">
+                <div class="portrait-frame">
+                    <div class="portrait-img" id="portraitContainer">
+                        <!-- Сюда можно вставить своё фото в формате base64 или указать путь -->
+                        <img src="photo.png" alt="Павел Ладин" style="width:100%; height:100%; object-fit: cover;">
+                    </div>
+                </div>
+                <a href="https://t.me/ladinpavel" class="cta-button">
+                    Связаться
+                </a>
+            </aside>
+
+            <!-- ПРАВАЯ КОЛОНКА: КОЛЕСО НАВЫКОВ + ПРОГРЕСС-БАРЫ -->
+            <section class="stats-container">
+                <!-- Твёрдые навыки (колесо) -->
+                <div class="wheel-wrapper" id="hardSkillsWheel">
+                    <h3 class="wheel-title">⚔️ Hard Skills</h3>
+                    <div class="wheel-svg-container">
+                        <svg class="skill-wheel-svg" viewBox="0 0 300 300" id="hardSvg"></svg>
+                        <div class="wheel-tooltip" id="hardTooltip"></div>
+                    </div>
+                </div>
+                <!-- Мягкие навыки (прогресс-бары) -->
+                <div class="skill-bars" id="softSkillsBars">
+                    <h3 class="wheel-title">🧠 Soft Skills</h3>
+                    <div id="softBarsContainer"></div>
+                </div>
+            </section>
+        </div>
+
+        <!-- КНИГА ЗАКЛИНАНИЙ -->
+        <h2 class="section-title">Книга Заклинаний</h2>
+        <section class="abilities-grid">
+            <div class="card legendary">
+                <div class="card-rarity"></div>
+                <div class="card-icon"><svg viewBox="0 0 24 24"><use href="#icon-jira"/></svg></div>
+                <div>
+                    <div class="card-title">Jira & Confluence</div>
+                    <div class="card-desc">Управление эпическими квестами и хранение древних свитков знаний.</div>
+                </div>
+            </div>
+            <div class="card epic">
+                <div class="card-rarity"></div>
+                <div class="card-icon"><svg viewBox="0 0 24 24"><use href="#icon-postman"/></svg></div>
+                <div>
+                    <div class="card-title">Postman API</div>
+                    <div class="card-desc">Магия отправки сообщений между серверами. Коллекции заклинаний.</div>
+                </div>
+            </div>
+            <div class="card rare">
+                <div class="card-rarity"></div>
+                <div class="card-icon"><svg viewBox="0 0 24 24"><use href="#icon-git"/></svg></div>
+                <div>
+                    <div class="card-title">Git</div>
+                    <div class="card-desc">Путешествие во времени. Отмена проклятий и слияние реальностей.</div>
+                </div>
+            </div>
+            <div class="card rare">
+                <div class="card-rarity"></div>
+                <div class="card-icon"><svg viewBox="0 0 24 24"><use href="#icon-charles"/></svg></div>
+                <div>
+                    <div class="card-title">Charles Proxy</div>
+                    <div class="card-desc">Шпионаж за трафиком. Перехват магических посланий.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ЖУРНАЛ ЗАДАНИЙ -->
+        <h2 class="section-title">Журнал Заданий</h2>
+        <section class="quest-log">
+            <div class="quest-item">
+                <div class="quest-header">
+                    <div class="quest-title">Защита Королевства FinTech</div>
+                    <div class="quest-date">2021 - Наст. время</div>
+                </div>
+                <div class="quest-desc">
+                    Отражение критического бага в платёжном шлюзе. Проведение регрессионных испытаний перед большими праздниками.
+                </div>
+                <div class="quest-reward">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1.41 16.09V11h-2.83v7.09c-3.15-.49-5.58-3.2-5.58-6.49 0-3.69 2.98-6.67 6.67-6.67 1.28 0 2.47.36 3.5 1l1.29-1.83C15.33 3.42 13.72 3 12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9c.34 0 .67-.03 1-.08V20h-1.59z"/></svg>
+                    Награда: Экономия $50k для казны
+                </div>
+            </div>
+            <div class="quest-item">
+                <div class="quest-header">
+                    <div class="quest-title">Торговая Гильдия E-com</div>
+                    <div class="quest-date">2019 - 2021</div>
+                </div>
+                <div class="quest-desc">
+                    Автоматизация рутинных проверок. Создание скриптов для ускорения доставки товаров эльфам и гномам.
+                </div>
+                <div class="quest-reward">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                    Награда: Ускорение релиза на 30%
+                </div>
+            </div>
+        </section>
+
+        <!-- ИНВЕНТАРЬ И ДОСТИЖЕНИЯ -->
+        <h2 class="section-title">Инвентарь & Достижения</h2>
+        <section class="inventory-achievements-grid">
+            <div class="inventory-card">
+                <h3 class="inventory-title">⚔️ Инвентарь</h3>
+                <ul class="inventory-list">
+                    <li><svg><use href="#icon-jira"/></svg> Jira & Confluence</li>
+                    <li><svg><use href="#icon-postman"/></svg> Postman</li>
+                    <li><svg><use href="#icon-db"/></svg> DBeaver (PostgreSQL)</li>
+                    <li><svg><use href="#icon-kibana"/></svg> Kibana</li>
+                    <li><svg><use href="#icon-jaeger"/></svg> Jaeger</li>
+                    <li><svg><use href="#icon-devtools"/></svg> DevTools</li>
+                    <li><svg><use href="#icon-pixel"/></svg> Pixel Perfect</li>
+                    <li><svg><use href="#icon-zephyr"/></svg> Zephyr</li>
+                    <li><svg><use href="#icon-git"/></svg> Git</li>
+                    <li><svg><use href="#icon-charles"/></svg> Charles Proxy</li>
+                </ul>
+            </div>
+            <div class="achievements-card">
+                <h3 class="achievements-title">🏆 Достижения</h3>
+                <div class="achievements-list">
+                    <div class="achievement-item">
+                        <div class="achievement-icon"><svg><use href="#icon-medal"/></svg></div>
+                        <div class="achievement-content">
+                            <h4>Страж Банка Уралсиб</h4>
+                            <p>2 года тестирования CRM для контакт-центра, интеграции с ЦФТ и внешними сервисами.</p>
+                            <span class="achievement-year">2021–н.в.</span>
+                        </div>
+                    </div>
+                    <div class="achievement-item">
+                        <div class="achievement-icon"><svg><use href="#icon-scroll"/></svg></div>
+                        <div class="achievement-content">
+                            <h4>Хранитель Личного Кабинета</h4>
+                            <p>1 год обеспечения качества в e-commerce, автоматизация рутинных проверок.</p>
+                            <span class="achievement-year">2019–2021</span>
+                        </div>
+                    </div>
+                    <div class="achievement-item">
+                        <div class="achievement-icon"><svg><use href="#icon-crown"/></svg></div>
+                        <div class="achievement-content">
+                            <h4>Наставник из прошлого</h4>
+                            <p>Педагог по информатике, физике, математике и Python — обучение молодых бойцов.</p>
+                            <span class="achievement-year">2018–2019</span>
+                        </div>
+                    </div>
+                    <div class="achievement-item">
+                        <div class="achievement-icon"><svg><use href="#icon-jaeger"/></svg></div>
+                        <div class="achievement-content">
+                            <h4>Shift-left практики</h4>
+                            <p>Активное участие в анализе требований и коммуникация с разработкой для раннего предотвращения дефектов.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ПОДВАЛ -->
+        <footer class="footer">
+            <div class="footer-text">Готов к новому рейду</div>
+            <div class="social-links">
+                <a href="https://t.me/ladinpavel" class="social-icon" title="Telegram">
+                    <svg viewBox="0 0 24 24"><path d="M9.78 18.65l.28-4.28 7.27-6.33c.33-.28-.07-.42-.52-.15L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+                </a>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
